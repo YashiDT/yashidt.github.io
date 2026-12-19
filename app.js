@@ -33,9 +33,11 @@ function external(label,href) {
 const topics = [["All work","grid",""],["Academic projects","book","butter"],["Prototypes","screen","mint"],["Presentations","chart","pink"],["Prediction models","chip","lav"],["Research","search","butter"],["Professional","path","pink"],["Ventures","bulb","mint"]];
 const skillsMap={
  Discovery:['cardiac','credmitra','fitsense','elder','bigbasket','momecho','events','discovery','studio','teaching','flexible','yvette'],
- Design:['cardiac','credmitra','aquasense','fitsense','elder','momecho','bigbasket','ather','gdc','studio','teaching','uml','coffee','vitadyn'],
- Analytics:['environ','godavari','risk','gdc','polly','audits','trials','omics','species','thesis'],
- Strategy:['fitsense','goodmonk','events','momecho','bigbasket','appopener','niviraa','teardowns','discovery','ather','fitme','yvette','flexible']
+ Design:['agents','governance','cardiac','credmitra','aquasense','fitsense','elder','momecho','bigbasket','ather','gdc','studio','teaching','uml','coffee','vitadyn'],
+ Analytics:['growth','environ','godavari','risk','gdc','polly','audits','trials','omics','species','thesis'],
+ Governance:['governance','agents','studio','risk'],
+ Delivery:['agents','studio','governance','gdc','uml','aquasense','cardiac','polly'],
+ Strategy:['governance','growth','fitsense','goodmonk','events','momecho','bigbasket','appopener','niviraa','teardowns','discovery','ather','fitme','yvette','flexible']
 };
 const fields={environ:'Climate',godavari:'Climate',credmitra:'Fintech',bigbasket:'Retail',goodmonk:'Entrepreneurship',risk:'Risk assessment',uml:'Software design',showcase:'Engineering',ather:'Supply chains',teaching:'User research',gdc:'Data science',ensembl:'Bioinformatics',thesis:'Bioinformatics',omics:'Bioinformatics'};
 for(const s of stories){
@@ -51,6 +53,8 @@ for(const s of stories){
   if(s.type.toLowerCase().includes('research')||['flexible','yvette'].includes(s.id))s.topics.push('Research');
  }
 }
+const spotlightIds=["governance","cardiac","studio","discovery","growth","agents","polly","credmitra","environ"];
+stories.sort((a,b)=>(spotlightIds.indexOf(a.id)+1||100)-(spotlightIds.indexOf(b.id)+1||100));
 const entries = new Map(stories.map(s => [s.id,s]));
 const facetKeys = ["formats","skillsUsed","subjects","audiences","type","organization"];
 const pageSize = 9;
@@ -62,19 +66,22 @@ for(const [id,url] of [["linkedin",profile.linkedin]]) {
 }
 const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
 let portraitPaused = false;
+try{portraitPaused=localStorage.getItem("portfolio-motion")==="paused"}catch{}
 function updatePortraitMotion() {
  const animated = $("cover").getAttribute("src") === "media/yashi-sticker.png";
- const control = $("portrait-motion");
- control.hidden = !animated || motionQuery.matches;
+ const control = $("motion");
+ control.hidden = motionQuery.matches;
+ document.documentElement.classList.toggle("paused",portraitPaused||motionQuery.matches);
+ try{localStorage.setItem("portfolio-motion",portraitPaused?"paused":"active")}catch{}
  const hair = $("moving-cover");
  hair.hidden = !animated || portraitPaused || motionQuery.matches;
  if (!hair.hidden && !hair.hasAttribute("src")) hair.src = "media/hair-motion.webp";
- const action = portraitPaused ? "Play portrait animation" : "Pause portrait animation";
+ const action = portraitPaused ? "Resume motion" : "Pause motion";
  control.setAttribute("aria-label", action);
  control.title = action;
  control.textContent = portraitPaused ? "▶" : "Ⅱ";
 }
-$("portrait-motion").onclick = () => {
+$("motion").onclick = () => {
  portraitPaused = !portraitPaused;
  updatePortraitMotion();
 };
@@ -87,6 +94,7 @@ const searchIndex = new Map(stories.map(s => [s.id, normalize([s.title,s.summary
 function matchWords(story,words){
  if(words.length===1 && words[0]==="ai")return story.subjects.includes("AI");
  if(words.length===1 && ["prototypes","presentations"].includes(words[0]))return story.topics.some(t=>t.toLowerCase()===words[0]);
+ if(words.length===2 && words[0]==="ai" && words[1]==="ml")return story.subjects.includes("AI")||story.tags.includes("Machine Learning");
  const content=searchIndex.get(story.id).split(" ");
  return words.every(w=>content.some(token=>w.length<=2?token===w:token.startsWith(w)));
 }
@@ -135,6 +143,7 @@ function drawCards() {
  }) &&
   matchWords(s,words));
  const visible=matches.filter(s=>selected==="All work"||s.topics.includes(selected));
+ if(selected==="Academic projects")visible.sort((a,b)=>a.film.n-b.film.n);
  if(words.length) {
   const phrase=words.join(" ");
   visible.sort((a,b)=>Number(normalize(b.title).includes(phrase))-Number(normalize(a.title).includes(phrase)));

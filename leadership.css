@@ -1,0 +1,37 @@
+.switches{display:flex;align-items:center;gap:7px}
+#motion{border:1px solid currentColor;border-radius:50%;width:34px;height:34px;color:var(--ink);background:transparent;cursor:pointer;font-weight:bold}
+#progress{position:absolute;inset:auto 0 0;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#bb617d,#a880cc,#5ba89f)}
+.hero{padding-block:clamp(38px,4vw,60px)}
+h1{font-size:clamp(3rem,5.6vw,4.7rem)}
+.intro .roleline{font-weight:bold;font-size:clamp(1rem,1.45vw,1.16rem);margin:0}
+.bio{list-style:none;padding:0;margin:23px 0;display:grid;gap:13px;font-size:1rem;line-height:1.5}
+.bio li{position:relative;padding-left:24px;text-wrap:pretty}
+.bio li:before{content:"✿";position:absolute;left:0;color:#ae526e}
+.actions{align-items:center}
+.connect{font-weight:bold;font-size:.91rem;text-underline-offset:4px;padding:8px}
+.evidence{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0;border-block:1px dashed currentColor}
+.evidence button{color:inherit;cursor:pointer;font:inherit;display:grid;text-align:left;align-content:start;gap:5px;padding:4px 1.5vw;border:none;background:none;border-left:1px solid #99869677}
+.evidence button:first-child{border:0}
+.evidence strong{font:normal 2.35rem/1 var(--serif);letter-spacing:-.04em;color:#88465f}
+.evidence span{font-size:.9rem;line-height:1.35}
+.evidence strong:after{content:" ↗";font:1rem sans-serif;vertical-align:top}
+.evidence button:hover span{text-decoration:underline;text-underline-offset:4px}
+.notebook{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+.notebook .toolset{border-top:1px dashed #98849788;padding-top:12px;font-size:.88rem;font-weight:600}
+#garden{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#garden:before{content:"";position:absolute;inset:-12%;background:radial-gradient(ellipse at 80% 37%,#f9bed982,transparent 35%),radial-gradient(ellipse at 12% 85%,#b0e9d592,transparent 36%),radial-gradient(ellipse at 44% 15%,#ffe99970,transparent 33%);animation:wash 15s ease-in-out infinite alternate}
+#garden svg{position:absolute;opacity:.58;animation:sway 9s ease-in-out infinite alternate;translate:0 var(--shift,0px)}
+[data-theme=space] #garden{display:none}
+[data-theme=space] .bio li:before,[data-theme=space] .evidence strong{color:#f4c3e1}
+@keyframes wash{from{transform:translate(-6%,-5%)}to{transform:translate(7%,6%)}}
+@keyframes sway{from{transform:translateY(-17px) rotate(-22deg)}to{transform:translateY(21px) rotate(39deg)}}
+@keyframes arrive{from{translate:0 26px;opacity:.35}to{translate:0;opacity:1}}
+.arriving{animation:arrive .62s ease-out backwards}
+.paused *,.paused *:before,.paused *:after{animation:none!important;transition:none!important}
+html.paused{scroll-behavior:auto}
+@media(max-width:960px){.notebook{grid-template-columns:1fr 1fr}.bar{gap:5px}.brand{font-size:1.06rem}.bar nav{gap:10px}.bio{font-size:.94rem}}
+@media(max-width:780px){.switches{grid-column:2;grid-row:1}.bar nav{margin:0}.evidence{grid-template-columns:1fr 1fr;row-gap:20px}.evidence button:nth-child(odd){border:0}.evidence strong{font-size:2rem}.evidence button{padding-inline:10px}#garden svg{opacity:.24}}
+@media(max-width:700px){h1{font-size:clamp(2.4rem,11.5vw,4.4rem)}.notebook{grid-template-columns:1fr}.hero{padding-block:28px}.intro .roleline{font-size:clamp(.83rem,3.9vw,1.05rem)}.actions .button{padding-inline:12px;font-size:.85rem}.bio{margin:18px 0;gap:11px}.switches{gap:4px}.brand{gap:4px}.theme-choices{margin:0}.actions{gap:7px}.connect{padding:4px}.evidence span{font-size:.84rem}}
+@media(max-width:410px){.bar{padding-inline:12px}.brand{font-size:.96rem}.theme-choices button{width:31px;height:31px}.brandflower{display:none}.actions .button{padding-inline:9px;font-size:.81rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.intro .bio{max-width:60ch;color:var(--ink)}

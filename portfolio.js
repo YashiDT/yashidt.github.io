@@ -17,7 +17,7 @@ const stories = [
   "topics": [
    "AI"
   ],
-  "role": "I worked with engineers on an AI workflow builder and designed how users review its results.",
+  "role": "I worked with engineering to build an enterprise AI workflow builder from the ground up.",
   "featured": true,
   "organization": "Nexoraa AI",
   "audiences": [
@@ -30,7 +30,27 @@ const stories = [
    "Multi-agent Orchestration",
    "Workflow Automation",
    "Enterprise Software",
-   "Workflow Builders"
+   "Workflow Builders",
+   "0-to-1 product development",
+   "Conversational UX",
+   "Role-based access",
+   "Prototyping",
+   "User interviews"
+  ],
+  "result": "I designed two ways to review the same output and iterated with 12+ internal testers.",
+  "sections": [
+   [
+    "The problem",
+    "A technical reviewer could inspect raw JSON, while a business user needed an understandable result that was safe to share."
+   ],
+   [
+    "My decision",
+    "After 15+ interviews, I designed Simple and Technical views of the same output, with role-based viewing, export controls and watermarking."
+   ],
+   [
+    "How I tested it",
+    "I iterated on the pre-launch experience with 12+ internal testers. I also designed a conversational assistant for product questions and follow-up prompts."
+   ]
   ]
  },
  {
@@ -90,7 +110,7 @@ const stories = [
    "Healthcare",
    "AI"
   ],
-  "role": "I organized clinical and preclinical datasets and checked their quality for research teams.",
+  "role": "I owned data quality and curation across 10,000+ clinical trials, research studies and sequencing datasets.",
   "featured": true,
   "organization": "Elucidata",
   "audiences": [
@@ -106,7 +126,9 @@ const stories = [
    "ML-ready Datasets",
    "Pharma R&D",
    "Data Scientists"
-  ]
+  ],
+  "result": "The curation pipelines reduced turnaround time by 10–20% and retrieval time by about 40%.",
+  "note": "I worked with data scientists and engineers on clinical data products and developed quality checks for downstream use in machine learning."
  },
  {
   "id": "fitsense",
@@ -171,7 +193,7 @@ const stories = [
    "AI",
    "User research"
   ],
-  "role": "I interviewed enterprise users to understand adoption barriers and compared competing tools.",
+  "role": "I conducted 25+ interviews with clients and stakeholders about adopting enterprise AI.",
   "organization": "Nexoraa AI",
   "audiences": [
    "Enterprise"
@@ -184,7 +206,9 @@ const stories = [
    "Trust in AI",
    "Customer Journey Mapping",
    "Enterprise Buyers"
-  ]
+  ],
+  "result": "I turned those interviews into three personas, empathy maps and user journeys.",
+  "note": "I mapped concerns about trust, governance and operational readiness alongside the obstacles buyers faced."
  },
  {
   "id": "cardiac",
@@ -393,12 +417,12 @@ const stories = [
  },
  {
   "id": "teaching",
-  "title": "Teaching usability",
+  "title": "Teaching assistant · UX and usability",
   "kind": "IIIT Hyderabad · Jan–May 2026",
   "icon": "book",
   "color": "butter",
   "topics": [],
-  "role": "I mentored about 30 students as they defined user problems and planned interviews.",
+  "role": "I guided about 30 students across 7–10 teams through research planning, interviews and heuristic evaluation.",
   "result": "I reviewed their prototypes for usability and accessibility.",
   "organization": "IIIT Hyderabad",
   "audiences": [
@@ -697,7 +721,7 @@ const stories = [
  },
  {
   "id": "yvette",
-  "title": "Yvette Dynasty",
+  "title": "Yvette Dynasty · Founder",
   "kind": "Entrepreneurship · 2021–22",
   "icon": "leaf",
   "color": "mint",
@@ -705,7 +729,7 @@ const stories = [
    "Healthcare",
    "User research"
   ],
-  "role": "I led user research, early market validation, and R&D collaboration for a nutraceutical venture.",
+  "role": "I founded a nutraceutical venture and led customer research, early market validation and product development with R&D collaborators.",
   "result": "Fermented-coffee and Cordyceps prototypes and microgreens-based nutrition concepts.",
   "organization": "Independent & ventures",
   "audiences": [
@@ -832,6 +856,126 @@ const stories = [
   ],
   "icon": "bulb",
   "color": "mint"
+ },
+ {
+  "id": "governance",
+  "title": "AI platform governance",
+  "kind": "Product strategy",
+  "icon": "chip",
+  "color": "lav",
+  "topics": [
+   "AI",
+   "Product strategy"
+  ],
+  "role": "I compared 9+ enterprise AI and governance platforms and helped bring two engineering prototypes into one product direction.",
+  "result": "The design connected permissions, policy rules and human approvals.",
+  "organization": "Nexoraa AI",
+  "audiences": [
+   "Enterprise"
+  ],
+  "type": "Product strategy",
+  "tags": [
+   "AI governance",
+   "AI platforms",
+   "RBAC",
+   "Human-in-the-loop review",
+   "Competitive analysis",
+   "Product strategy"
+  ],
+  "sections": [
+   [
+    "The challenge",
+    "Enterprise buyers wanted clear answers about who could authorize an AI action and where a person would remain accountable."
+   ],
+   [
+    "How I set direction",
+    "I compared 9+ platforms, mapped gaps in positioning and worked with engineering to align two prototypes around a shared direction."
+   ],
+   [
+    "What I designed",
+    "I designed interfaces for action and contract catalogs, assigned roles and pilot monitoring. The controls made it possible to specify who could approve an action."
+   ]
+  ]
+ },
+ {
+  "id": "agents",
+  "title": "Multi-agent workflows",
+  "kind": "Product design",
+  "icon": "path",
+  "color": "mint",
+  "topics": [
+   "AI"
+  ],
+  "role": "I turned business procedures into workflows with explicit agent roles, execution rules and human approvals.",
+  "result": "I ran six to seven workflows across two client demos.",
+  "organization": "Nexoraa AI",
+  "audiences": [
+   "Enterprise"
+  ],
+  "type": "Product design",
+  "tags": [
+   "Agentic AI",
+   "Multi-agent workflows",
+   "Workflow orchestration",
+   "Policy enforcement",
+   "HITL",
+   "RBAC",
+   "Cross-functional collaboration"
+  ],
+  "sections": [
+   [
+    "The task",
+    "Translate a business procedure into a sequence of actions an AI system could follow."
+   ],
+   [
+    "My decisions",
+    "I defined each agent’s responsibilities, the order of execution and the points where an authorized person had to approve the next step."
+   ],
+   [
+    "What I demonstrated",
+    "I ran six to seven workflows across two client demos. This work covered prototypes and demonstrations."
+   ]
+  ]
+ },
+ {
+  "id": "growth",
+  "title": "AI search visibility",
+  "kind": "Marketing & communications",
+  "icon": "chart",
+  "color": "butter",
+  "topics": [
+   "Marketing",
+   "AI"
+  ],
+  "role": "I led answer engine optimization research across 140+ industry terms.",
+  "result": "Term coverage rose from 36% to 82.75%. Brand Radar reported a 22% increase in AI visibility.",
+  "organization": "Nexoraa AI",
+  "audiences": [
+   "Enterprise"
+  ],
+  "type": "Marketing & communications",
+  "tags": [
+   "AEO",
+   "Answer engine optimization",
+   "SEO",
+   "Growth analytics",
+   "Amplitude",
+   "Product communication"
+  ],
+  "sections": [
+   [
+    "What I researched",
+    "I examined how frequently the brand appeared in AI-generated answers across more than 140 industry terms."
+   ],
+   [
+    "What changed",
+    "Term coverage rose from 36% to 82.75%. Brand Radar measured a separate 22% increase in AI visibility."
+   ],
+   [
+    "Measurement planning",
+    "I also defined Amplitude tracking requirements for the website."
+   ]
+  ]
  }
 ];
 const milestones = [
@@ -851,7 +995,7 @@ const milestones = [
  },
  {
   "id": "data",
-  "date": "2023–2025",
+  "date": "Mar 2023–Mar 2025",
   "title": "Elucidata",
   "caption": "Making research data usable",
   "icon": "flask",
@@ -870,38 +1014,41 @@ const milestones = [
   "color": "butter",
   "note": "After passing the GATE Biotechnology exam in 2024, I pursued an MTech in Product Design and Management. User research, design thinking, and entrepreneurship became central to my work.",
   "stories": [
+   "cardiac",
    "aquasense",
    "fitsense",
    "environ",
-   "teaching"
-  ]
- },
- {
-  "id": "making",
-  "date": "Along the way",
-  "title": "Project studio",
-  "caption": "From fieldwork to prototypes",
-  "icon": "bulb",
-  "color": "pink",
-  "note": "These projects let me follow different questions, from how borrowers find credit to how clinicians follow patients after discharge.",
-  "stories": [
-   "cardiac",
-   "credmitra",
-   "elder",
    "momecho"
   ]
  },
  {
+  "id": "making",
+  "date": "Jan–May 2026",
+  "title": "UX mentorship",
+  "caption": "Teaching usability",
+  "icon": "bulb",
+  "color": "pink",
+  "note": "As a teaching assistant at IIIT Hyderabad, I helped student teams plan interviews and evaluate designs for older adults, pregnant users and people with limited incomes.",
+  "stories": [
+   "teaching",
+   "elder",
+   "credmitra"
+  ]
+ },
+ {
   "id": "product",
-  "date": "Jun 2026–present",
+  "date": "Jun–Nov 2026",
   "title": "Nexoraa AI",
   "caption": "Building enterprise AI tools",
   "icon": "screen",
   "color": "lav",
-  "note": "As a product manager, I work with Engineering to turn discovery into usable interfaces, governance tools, and demos.",
+  "note": "As a product manager, I brought customer research and competitive analysis into decisions about enterprise AI workflows, access controls and product positioning.",
   "stories": [
+   "governance",
+   "agents",
    "studio",
-   "discovery"
+   "discovery",
+   "growth"
   ]
  }
 ];
