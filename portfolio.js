@@ -17,7 +17,7 @@ const stories = [
   "topics": [
    "AI"
   ],
-  "role": "I worked with engineering on an AI workflow builder and designed ways to make technical results easier to review.",
+  "role": "I worked with engineers on an AI workflow builder and designed how users review its results.",
   "featured": true,
   "organization": "Nexoraa AI",
   "audiences": [
@@ -119,7 +119,7 @@ const stories = [
    "Healthcare",
    "User research"
   ],
-  "role": "I researched exercise form with 25 gym-goers and designed a camera-based assistant.",
+  "role": "I studied how 25 gym-goers performed exercises and designed a camera-based exercise assistant.",
   "result": "Step-by-step posture guidance tested with 9–11 users.",
   "note": "Seeing a correct pose didn’t tell participants how to adjust their own bodies. I used that finding to design a sequence of corrections alongside body-keypoint detection.",
   "organization": "IIIT Hyderabad",
@@ -225,7 +225,7 @@ const stories = [
    "Healthcare",
    "User research"
   ],
-  "role": "I researched elder care across three states and mapped gaps in access and support.",
+  "role": "I studied older adults’ experiences in Hyderabad, Neemuch and Himachal Pradesh and mapped gaps in care.",
   "result": "Personas, journey maps, and a prototype for older adults living alone.",
   "organization": "IIIT Hyderabad",
   "audiences": [
@@ -253,7 +253,7 @@ const stories = [
    "IoT",
    "User research"
   ],
-  "role": "I worked on cry detection, parenting UX, and the direct-to-consumer roadmap.",
+  "role": "I worked on cry detection, designed the alert flow for parents and helped plan how to reach families directly.",
   "result": "A smart-cradle concept shaped by user research.",
   "organization": "IIIT Hyderabad",
   "audiences": [
@@ -398,8 +398,8 @@ const stories = [
   "icon": "book",
   "color": "butter",
   "topics": [],
-  "role": "I guided 7–10 teams, about 30 students, from problem framing to interview strategy.",
-  "result": "Heuristic reviews and inclusive-design critiques of student prototypes.",
+  "role": "I mentored about 30 students as they defined user problems and planned interviews.",
+  "result": "I reviewed their prototypes for usability and accessibility.",
   "organization": "IIIT Hyderabad",
   "audiences": [
    "Research & education"
@@ -427,7 +427,7 @@ const stories = [
    "Research & education"
   ],
   "type": "Marketing & communications",
-  "role": "I contributed market research to an education marketing engagement focused on flexible learning and learners.",
+  "role": "I researched prospective learners for IIIT Hyderabad’s flexible learning programmes.",
   "tags": [
    "Education",
    "Flexible Learning",
@@ -551,8 +551,8 @@ const stories = [
   "topics": [
    "Healthcare"
   ],
-  "role": "I investigated Cordyceps militaris compounds using data mining and in-silico screening.",
-  "result": "A B.Tech thesis using AutoDock Vina and PyRx for molecular docking.",
+  "role": "I studied compounds in Cordyceps militaris using data mining and in silico screening.",
+  "result": "A BTech thesis using AutoDock Vina and PyRx for molecular docking.",
   "organization": "Amity University Rajasthan",
   "audiences": [
    "Research & education"
@@ -577,10 +577,10 @@ const stories = [
   "topics": [
    "Healthcare"
   ],
-  "role": "I was corresponding author on a review of bioactive metabolites in Cordyceps militaris.",
-  "result": "A 2022 review in the International Journal of Pharmaceutical Technology and Biotechnology.",
+  "role": "I was the corresponding author of a review of bioactive metabolites in Cordyceps militaris.",
+  "result": "Thapa Y, Lakhawat SS, Kumar S, Kumar V. Bioactive Metabolites of Cordyceps militaris with Therapeutic Potential against Covid-19: Review. International Journal of Pharmaceutical Technology and Biotechnology. 2022, 9(3), pp. 1–13.",
   "link": [
-   "Read the published paper",
+   "Publisher’s PDF ↗",
    "https://www.ijptb.com/manuscript/IJPTB0903001.pdf"
   ],
   "note": "This independent publication grew out of my bioinformatics background. It reviews the literature on the therapeutic potential of Cordyceps metabolites in the context of COVID-19.",
@@ -613,7 +613,7 @@ const stories = [
   ],
   "type": "Teaching & training",
   "status": "Training",
-  "role": "I took technical training in genomics, next-generation sequencing, and biological data analysis.",
+  "role": "I trained in genomics, next-generation sequencing, and biological data analysis.",
   "tags": [
    "Bioinformatics",
    "Genomics",
@@ -806,7 +806,7 @@ const stories = [
   "audiences": [],
   "type": "Marketing & communications",
   "status": "Strategy engagement",
-  "role": "I contributed product marketing strategy in a startup consulting engagement.",
+  "role": "I helped a startup plan how to market its product.",
   "tags": [
    "Product Marketing",
    "Product Strategy",
@@ -824,7 +824,7 @@ const stories = [
   "audiences": [],
   "type": "Product strategy",
   "status": "Strategy engagement",
-  "role": "I worked on product strategy and innovation in a startup consulting engagement.",
+  "role": "I helped Niviraa explore new product ideas as part of a consulting project.",
   "tags": [
    "Product Strategy",
    "Product Innovation",
@@ -865,10 +865,10 @@ const milestones = [
   "id": "design",
   "date": "2024–2026",
   "title": "IIIT Hyderabad",
-  "caption": "Learning product by doing",
+  "caption": "Learning product design",
   "icon": "book",
   "color": "butter",
-  "note": "After qualifying GATE Biotechnology in 2024, I pursued an M.Tech in Product Design and Management. User research, design thinking, and entrepreneurship became central to my work.",
+  "note": "After passing the GATE Biotechnology exam in 2024, I pursued an MTech in Product Design and Management. User research, design thinking, and entrepreneurship became central to my work.",
   "stories": [
    "aquasense",
    "fitsense",

@@ -51,3 +51,35 @@
  .searchbar .refine{font-size:.86rem;width:100%}
  .resultsbar .count{line-height:1.5}
 }
+
+/* Keep journey labels readable between phone and laptop widths. */
+@media(min-width:701px) and (max-width:900px){
+ .stops{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+ .stops:before{border:0;border-left:3px dotted #b19caa;left:28px;top:18px;bottom:18px;right:auto;transform:none}
+ .stop{display:grid;grid-template-columns:64px 1fr;column-gap:14px;justify-items:start;text-align:left;width:100%;padding:0}
+ .badge{grid-column:1;grid-row:1/4;width:55px;height:51px}
+ .date,.stoptitle,.caption{grid-column:2;margin:0}
+ .caption{font-size:.93rem}
+}
+#copy-story{color:inherit;background:none;border:0;padding:9px 4px;font-weight:600;font-size:.91rem;text-decoration:underline;text-underline-offset:4px}
+#contact-address{overflow-wrap:anywhere;text-underline-offset:4px}
+#spread>.projectlink{margin-right:12px}
+#spread p{overflow-wrap:anywhere}
+#spread .details-tags li{padding:0}
+#spread .tagjump{padding:7px 10px}
+.card{scroll-margin-top:14px}
+.filmcard .summary{min-height:4.5em}
+.filmcard .cardlabels{align-items:flex-start}
+.spotlight figcaption button{min-height:44px}
+#work:focus{outline:none}
+#work:focus-visible{outline:2px dashed var(--soft)}
+select:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:525px){
+ .filmcard .summary{min-height:auto}
+ .dialogbar{padding:8px 10px;gap:6px}
+ .dialogbar :is(a,button,#copy-story){font-size:.8rem}
+ .dialogbar .return{padding:8px}
+ .contact .actions{flex-wrap:wrap}
+ .filter,.bar nav a,.theme-choices button{min-height:36px}
+ .findwork input{font-size:16px}
+}

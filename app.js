@@ -28,23 +28,27 @@ function el(tag,css,content) {
  if(content!==undefined)node.textContent=content; return node;
 }
 function external(label,href) {
- const a=el("a","projectlink",label); a.href=href;a.target="_blank";a.rel="noopener";return a;
+ const a=el("a","projectlink",label); a.href=href;a.target="_blank";a.rel="noopener";a.title="Opens in a new tab";return a;
 }
 const topics = [["All work","grid",""],["Academic projects","book","butter"],["Prototypes","screen","mint"],["Presentations","chart","pink"],["Prediction models","chip","lav"],["Research","search","butter"],["Professional","path","pink"],["Ventures","bulb","mint"]];
 const skillsMap={
- Discovery:['cardiac','credmitra','fitsense','elder','bigbasket','events','discovery','studio','teaching'],
- Design:['cardiac','credmitra','aquasense','fitsense','elder','momecho','bigbasket','ather','gdc','studio','outputs','onboarding','modes','workflows','haluvance'],
- Analytics:['environ','godavari','risk','gdc','amplitude','polly','merck','owkin','audits'],
- Strategy:['fitsense','goodmonk','events','momecho','bigbasket','positioning','growth','intelligence','nodes','appopener','niviraa']
+ Discovery:['cardiac','credmitra','fitsense','elder','bigbasket','momecho','events','discovery','studio','teaching','flexible','yvette'],
+ Design:['cardiac','credmitra','aquasense','fitsense','elder','momecho','bigbasket','ather','gdc','studio','teaching','uml','coffee','vitadyn'],
+ Analytics:['environ','godavari','risk','gdc','polly','audits','trials','omics','species','thesis'],
+ Strategy:['fitsense','goodmonk','events','momecho','bigbasket','appopener','niviraa','teardowns','discovery','ather','fitme','yvette','flexible']
 };
+const fields={environ:'Climate',godavari:'Climate',credmitra:'Fintech',bigbasket:'Retail',goodmonk:'Entrepreneurship',risk:'Risk assessment',uml:'Software design',showcase:'Engineering',ather:'Supply chains',teaching:'User research',gdc:'Data science',ensembl:'Bioinformatics',thesis:'Bioinformatics',omics:'Bioinformatics'};
 for(const s of stories){
+ if(s.id==="polly")s.topics=s.topics.filter(t=>t!=="AI");
+ if(fields[s.id])s.topics.push(fields[s.id]);
  s.skillsUsed=Object.keys(skillsMap).filter(k=>skillsMap[k].includes(s.id));
- s.subjects=s.topics.filter(t=>['AI','Healthcare','IoT','User research','Marketing','Product teardowns'].includes(t));
+ s.subjects=[...new Set(s.topics.filter(t=>['AI','Healthcare','IoT','User research','Marketing','Product teardowns','Product strategy',...Object.values(fields)].includes(t)))];
+ if(s.organization==='Independent & ventures')s.subjects.push('Entrepreneurship');
  if(!s.film){
-  s.formats=[s.type];
+  s.formats=[s.id==='review'?'Publication':s.id==='thesis'?'Thesis':s.type==='Teaching & training'?'Teaching & training':s.organization==='Independent & ventures'?'Venture':'Experience'];
   if(s.organization==='Independent & ventures')s.topics.push('Ventures');
   else if(['Nexoraa AI','Elucidata'].includes(s.organization))s.topics.push('Professional');
-  if(s.type.toLowerCase().includes('research'))s.topics.push('Research');
+  if(s.type.toLowerCase().includes('research')||['flexible','yvette'].includes(s.id))s.topics.push('Research');
  }
 }
 const entries = new Map(stories.map(s => [s.id,s]));
@@ -75,34 +79,17 @@ $("portrait-motion").onclick = () => {
  updatePortraitMotion();
 };
 motionQuery.addEventListener("change",updatePortraitMotion);
-function showPhoto(url) {
- $("cover").src=url||profile.cover;
- $("cover").alt=url===profile.photo?"Illustrated sticker portrait of Yashideep Thapa":url?"Portrait of Yashideep Thapa":"Scrapbook illustration of a lavender typewriter";
- $("cover").style.objectPosition=url?"center top":"center";
- updatePortraitMotion();
-}
-let localPhoto="";
-try{localPhoto=localStorage.getItem("yashi-portrait")||""}catch{}
-showPhoto(localPhoto||profile.photo);
-$("upload").onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  if(!["image/png","image/jpeg","image/webp"].includes(file.type))throw Error("Choose a JPG, PNG, or WebP photo.");
-  const bitmap=await createImageBitmap(file),ratio=Math.min(1,900/Math.max(bitmap.width,bitmap.height));
-  const canvas=el("canvas");canvas.width=Math.round(bitmap.width*ratio);canvas.height=Math.round(bitmap.height*ratio);
-  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-  const url=canvas.toDataURL("image/webp",.88);showPhoto(url);
-  try{localStorage.setItem("yashi-portrait",url);$("upload-status").textContent="Portrait saved on this browser."}
-  catch{$("upload-status").textContent="Portrait is visible for this visit."}
- }catch(err){$("upload-status").textContent=err.message||"This image could not be opened."}
-};
-$("remove-photo").onclick=()=>{try{localStorage.removeItem("yashi-portrait")}catch{}showPhoto(profile.photo);$("upload-status").textContent="Cover restored.";};
-$("editor-close").onclick=()=>$("editor").close();
-if(new URLSearchParams(location.search).has("edit-photo"))$("editor").showModal();
+updatePortraitMotion();
 function normalize(text) {
  return text.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
-const searchIndex = new Map(stories.map(s => [s.id, normalize([s.title,s.summary,s.film?"IIIT Hyderabad MTech academic project":"",s.organization,s.type,s.status,...s.skillsUsed,...s.formats,...s.audiences,...s.topics,...s.tags,s.role,s.result].filter(Boolean).join(" "))]));
+const searchIndex = new Map(stories.map(s => [s.id, normalize([s.title,s.summary,s.kind,s.subjects.join(" "),s.methods?.join(" "),s.film?.chap.map(c=>c[1]).join(" "),s.sections?.flat().join(" "),s.note,s.film?"IIIT Hyderabad IIITH MTech academic project video":"",s.organization,s.type,s.status,...s.skillsUsed,...s.formats,...s.audiences,...s.topics,...s.tags,s.role,s.result].filter(Boolean).join(" "))]));
+function matchWords(story,words){
+ if(words.length===1 && words[0]==="ai")return story.subjects.includes("AI");
+ if(words.length===1 && ["prototypes","presentations"].includes(words[0]))return story.topics.some(t=>t.toLowerCase()===words[0]);
+ const content=searchIndex.get(story.id).split(" ");
+ return words.every(w=>content.some(token=>w.length<=2?token===w:token.startsWith(w)));
+}
 const tagNames = [...new Set(stories.flatMap(s => s.tags))].sort();
 for (const key of facetKeys) {
  const values = [...new Set(stories.flatMap(s => s[key]))].sort();
@@ -118,11 +105,11 @@ function makeCard(s) {
   badge.append(icon(s.icon));
   head.append(el("span","kind","IIIT Hyderabad · Academic project"),badge);
   const labels=el("span","cardlabels");
-  for(const text of [s.formats[0],...s.tech])labels.append(el("span","cardlabel",text));
+  for(const text of [...s.formats,...s.tech.filter(t=>!s.formats.some(x=>x.toLowerCase().includes(t.toLowerCase())))])labels.append(el("span","cardlabel",text));
   const line=el("span","process");
   line.append(el("b","","Process"),document.createTextNode(s.methods.join(" → ")));
   const foot=el("span","filmfoot");
-  foot.append(el("span","","View project ↗"),el("span","playtime","▶  "+(s.id==="cardiac"?"1:40":"1:04")));
+  foot.append(el("span","","View project ↗"),el("span","playtime","Video  "+(s.id==="cardiac"?"1:40":"1:04")));
   card.append(head,el("span","cardtitle",s.title),el("span","summary",s.summary),line,labels,foot);
   card.onclick=()=>openStory(s.id,card);card.dataset.id=s.id;return card;
  }
@@ -135,18 +122,18 @@ function makeCard(s) {
  labels.append(el("span","cardlabel",s.status||s.type));
  const audience=s.audiences[0];
  if(audience)labels.append(el("span","cardlabel audience",audience));
- for(const tag of s.tags.slice(0,2))labels.append(el("span","cardlabel",tag));card.append(labels,el("span","readstory",s.featured?"Read case study":"Open entry"));
- card.setAttribute("aria-label","Open "+s.title);card.onclick=()=>openStory(s.id,card);
+ for(const tag of s.tags.slice(0,2))labels.append(el("span","cardlabel",tag));card.append(labels,el("span","readstory",s.id==="review"?"View publication ↗":"View details ↗"));
+ card.dataset.id=s.id;card.onclick=()=>openStory(s.id,card);
  return card;
 }
 function drawCards() {
  const refinements=facetKeys.filter(k=>$(k).value);
- const words=normalize($("query").value).split(" ").filter(Boolean);
+ const words=normalize($("query").value).replace(/\bm tech\b/g,"mtech").replace(/\bartificial intelligence\b/g,"ai").replace(/\bml\b/g,"machine learning").replace(/\bui ux\b/g,"ux").split(" ").filter(Boolean);
  const matches=stories.filter(s=>refinements.every(k=>{
   if(k==="audiences" && $(k).value==="Professional & institutional") return s.audiences.some(a=>a!=="Consumer");
   return [].concat(s[k]).includes($(k).value);
  }) &&
-  words.every(w=>searchIndex.get(s.id).includes(w)));
+  matchWords(s,words));
  const visible=matches.filter(s=>selected==="All work"||s.topics.includes(selected));
  if(words.length) {
   const phrase=words.join(" ");
@@ -156,6 +143,7 @@ function drawCards() {
  const context=[...(selected==="All work"?[]:[selected]),...refinements.map(k=>$(k).value)];
  $("count").textContent="Showing "+shown.length+" of "+visible.length+" "+(visible.length===1?"entry":"entries")+(context.length?" · "+context.join(" · "):"");
  $("refine").textContent=refinements.length?"More filters ("+refinements.length+")":"More filters";
+ if(!visible.length)$("count").textContent="No results"+(context.length?" · "+context.join(" · "):"");
  $("reset").hidden=selected==="All work"&&!refinements.length&&!$("query").value;
  for(const b of $("filters").children) {
   const name=b.dataset.topic,active=name===selected;
@@ -164,7 +152,7 @@ function drawCards() {
  }
  $("cards").replaceChildren(...shown.map(makeCard));
  if(!shown.length) {
-  const empty=el("div","empty");empty.append(el("h3","","No matching projects"),el("p","","Try a broader tag or clear the filters."));
+  const empty=el("div","empty");empty.append(el("h3","","No matching projects"),el("p","","Try another keyword or use Clear filters above."));
   $("cards").append(empty);
  }
  $("more").hidden=limit>=visible.length;
@@ -176,7 +164,7 @@ function resetFilters() {
  restartResults();
 }
 for(const [name,symbol,swatch] of topics) {
- const b=el("button","filter "+swatch);b.dataset.topic=name;b.dataset.icon=symbol;b.setAttribute("aria-label",name);
+ const b=el("button","filter "+swatch);b.dataset.topic=name;b.dataset.icon=symbol;
  b.append(el("span","symbol"),document.createTextNode(name),el("span","topiccount"));
  b.onclick=()=>{selected=name;restartResults()};$("filters").append(b);
 }
@@ -192,14 +180,14 @@ $("query").oninput=()=>{
 };
 $("more").onclick=()=>{
  const firstNew=limit;limit+=pageSize;drawCards();
- $("cards").children[firstNew]?.focus({preventScroll:true});
+ $("cards").children[firstNew]?.focus();
 };
 drawCards();
 for(const button of document.querySelectorAll('[data-skill]'))button.onclick=()=>{
- resetFilters();$("skillsUsed").value=button.dataset.skill;$("facets").hidden=false;$("refine").setAttribute("aria-expanded","true");restartResults();location.hash="work";$("work").scrollIntoView();
+ resetFilters();$("skillsUsed").value=button.dataset.skill;$("refine").setAttribute("aria-expanded","false");$("facets").hidden=true;restartResults();location.hash="work";$("work").focus({preventScroll:true});$("work").scrollIntoView();
 };
 $("feature-open").onclick=()=>openStory("cardiac",$("feature-open"));
-for(const button of document.querySelectorAll('[data-jump]'))button.onclick=()=>{const v=$("featured");v.currentTime=+button.dataset.jump;v.play().catch(()=>{})};
+for(const button of document.querySelectorAll('[data-jump]'))button.onclick=()=>playAt($("featured"),+button.dataset.jump);
 function buildStops(){
  for(const m of milestones){
   const b=el("button","stop "+m.color),badge=el("span","badge");badge.append(icon(m.icon));
@@ -215,25 +203,46 @@ function selectChapter(m,b){
  const links=el("div","chapterlinks");
  for(const id of m.stories){const s=entries.get(id),btn=el("button","storytext",s.title);btn.onclick=()=>openStory(id,btn);links.append(btn)}
  note.replaceChildren(el("h3","",m.title),el("p","",m.note),links);
- if(matchMedia("(max-width:700px)").matches)b.after(note);else $("stops").after(note);
+ if(matchMedia("(max-width:900px)").matches)b.after(note);else $("stops").after(note);
 }
 buildStops();
-matchMedia("(max-width:700px)").addEventListener("change",event=>{
+matchMedia("(max-width:900px)").addEventListener("change",event=>{
  const current=document.querySelector('.stop[aria-expanded="true"]');
  if(event.matches&&current)current.after($("chapter"));else $("stops").after($("chapter"));
 });
 const dialog=$("story");
+const baseTitle=document.title;
+let copiedTimer;
+function playAt(video,seconds){
+ video.currentTime=seconds;
+ video.play().catch(()=>{video.focus()});
+ video.scrollIntoView({block:'center'});
+}
+$("copy-story").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(location.href);
+  $("copy-story").textContent="Copied!";
+  $("copy-status").textContent="Project link copied";
+  clearTimeout(copiedTimer);
+  copiedTimer=setTimeout(()=>{$("copy-story").textContent="Copy link"},1800);
+ }catch{window.prompt("Copy this project link",location.href)}
+};
+
 function openStory(id,trigger){
  returnFocus=trigger;
  history.pushState({scrapbookStory:true},"","#story/"+id);syncStory();
 }
 function syncStory(){
  const id=location.hash.startsWith("#story/")?location.hash.slice(7):"",s=entries.get(id);
+ document.title=s?s.title+" | Yashideep Thapa":baseTitle;
  if(!s){
   if(dialog.open){dialog.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
   return;
  }
  $("featured").pause();
+ $("copy-story").hidden=location.protocol==="file:";
+ $("copy-status").textContent="";
+ $("copy-story").textContent="Copy link";
  const spread=$("spread");spread.className=s.color;
  const heading=el("h2","",s.title);heading.id="story-title";
  const metadata=el("div","storymeta");
@@ -245,11 +254,11 @@ function syncStory(){
   const v=el("video","storyfilm"),f=s.film;
   v.controls=true;v.playsInline=true;v.preload="none";v.src=f.url;v.poster=f.url.replace(".mp4",".jpg");
   v.setAttribute("aria-label",s.title+" walkthrough with on-screen text and music");
-  const detail=el("details","chapters");detail.append(el("summary","","Video chapters & captions"));
+  const detail=el("details","chapters");detail.append(el("summary","","Video chapters and transcript"));
   for(const [t,title,body] of f.chap){
    const cue=el("button","cue"),time=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
    cue.append(el("b","",time+"   "+title),el("span","",body));
-   cue.onclick=()=>{v.currentTime=t;v.play().catch(()=>{});v.scrollIntoView({block:"center"})};detail.append(cue);
+   cue.onclick=()=>{playAt(v,t)};detail.append(cue);
   }
   const links=el("div","resources");
   for(const link of s.links)links.append(external(...link));
@@ -265,17 +274,19 @@ function syncStory(){
   spread.append(video);
  }
  if(s.link&&!s.film)spread.append(external(...s.link));
+ if(s.id==='review')spread.append(external('Find on Google Scholar ↗','https://scholar.google.com/scholar?q='+encodeURIComponent('Thapa Bioactive Metabolites of Cordyceps militaris with Therapeutic Potential against Covid-19')));
+
  const detailTags=el("ul","details-tags");
  for(const tag of s.tags){
-  const li=el("li"),btn=el("button","tagjump",tag);
-  btn.onclick=()=>{history.replaceState(null,"","#work");syncStory();resetFilters();$("query").value=tag;restartResults();$("work").scrollIntoView();$("query").focus({preventScroll:true})};
+  const li=el("li"),btn=el("button","tagjump",tag);btn.title="Find projects tagged "+tag;
+  btn.onclick=()=>{history.replaceState(null,"","#work");syncStory();resetFilters();$("query").value=tag;restartResults();$("facets").hidden=true;$("refine").setAttribute("aria-expanded","false");$("query").focus({preventScroll:true});$("work").scrollIntoView()};
   li.append(btn);detailTags.append(li);
  }
- spread.append(el("h3","","Project tags"),detailTags);
+ spread.append(el("h3","","Explore related work"),detailTags);
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;$("back").focus({preventScroll:true});
 }
 function dismiss(){
- if(history.state?.scrapbookStory){history.back();return}
+ if(history.state?.scrapbookStory && returnFocus?.isConnected){history.back();return}
  history.replaceState(null,"","#work");syncStory();$("work").scrollIntoView();$("filters").firstElementChild.focus({preventScroll:true});
 }
 $("back").onclick=dismiss;dialog.oncancel=e=>{e.preventDefault();dismiss()};
