@@ -19,3 +19,27 @@
  }),{threshold:.06});
  document.querySelectorAll(".evidence,.page h2,.notebook button,.stops,.spotlight figure,footer").forEach(n=>observer.observe(n));
 })();
+
+;(()=>{
+ const link=document.getElementById('watch-journey');
+ const player=document.getElementById('journey-player');
+ const film=player.querySelector('video');
+ link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!player.showModal)return;
+  event.preventDefault();
+  document.getElementById('featured').pause();
+  player.showModal();
+  film.play().catch(()=>{ /* Native controls remain available. */ });
+ });
+ player.querySelector('button').onclick=()=>player.close();
+ player.addEventListener('click',event=>{
+  if(event.target!==player)return;
+  const r=player.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)player.close();
+ });
+ player.addEventListener('close',()=>{
+  film.pause();
+  link.focus({preventScroll:true});
+ });
+ window.addEventListener('hashchange',()=>{if(player.open)player.close()});
+})();

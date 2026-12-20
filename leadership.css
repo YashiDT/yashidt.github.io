@@ -35,3 +35,21 @@ html.paused{scroll-behavior:auto}
 @media(max-width:410px){.bar{padding-inline:12px}.brand{font-size:.96rem}.theme-choices button{width:31px;height:31px}.brandflower{display:none}.actions .button{padding-inline:9px;font-size:.81rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .intro .bio{max-width:60ch;color:var(--ink)}
+
+.portrait-group{display:grid;justify-items:center;gap:26px;min-width:0}
+#watch-journey{display:flex;align-items:center;gap:14px;width:min(100%,314px);padding:8px;background:var(--cream);color:var(--ink);text-decoration:none;border:1px solid #96849799;border-radius:15px;box-shadow:0 4px 0 #86678435;transition:transform .2s,box-shadow .2s}
+#watch-journey:hover,#watch-journey:focus-visible{transform:translateY(-3px);box-shadow:0 6px 12px #67446133}
+.film-thumb{position:relative;flex:0 1 100px;min-width:64px}
+.film-thumb img{width:100%;border-radius:9px;object-fit:cover;display:block}
+.film-thumb svg{position:absolute;inset:0;width:32px;margin:auto}
+#watch-journey strong{font: bold 1.16rem/1.15 var(--serif);letter-spacing:-.035em}
+#watch-journey small{display:block;font-size:.84rem;color:var(--soft);margin-top:3px}
+#journey-player{width:min(1120px,95vw,142dvh);max-height:96dvh;background:#101421;color:white;border:1px solid #ffffff52;border-radius:15px;box-shadow:0 24px 100px #0008;overflow:hidden}
+#journey-player::backdrop{background:#080a17d9;backdrop-filter:blur(6px)}
+.film-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px 6px 18px}
+#film-name{font:normal clamp(1rem,2vw,1.45rem)/1.2 var(--serif);letter-spacing:0;color:white}
+.film-bar button{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1c;color:white;font:26px/1 Arial;cursor:pointer}
+.film-bar button:hover{background:#ffffff40}
+#journey-player video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 56px);background:black}
+html:has(#journey-player[open]){overflow:hidden}
+@media(max-width:400px){#watch-journey{gap:9px}#watch-journey strong{font-size:1.05rem}.film-thumb{flex-basis:87px}}
